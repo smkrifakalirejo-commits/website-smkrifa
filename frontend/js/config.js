@@ -7,5 +7,5 @@
  *    Contoh: 'https://script.google.com/macros/s/AKfycbxxxxxxxxxxxxxxxxxxxx/exec'
  */
 window.SRG_CONFIG = {
-  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbxusVRG3cyOF8IMCGOk_U884isMV1FnebidWCoAbehjkVYjL0uqemx8aWZOE_FRrTAM/exec'
+  GAS_API_URL: 'https://script.google.com/macros/s/AKfycbwTziel_xLjcagdmK3Xwz519T5IqJVL3tsb6U6rui_gL_WHftkTv9ro-5yvVkrKTeo4/exec'
 };
