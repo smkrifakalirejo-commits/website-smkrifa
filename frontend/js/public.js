@@ -1,9 +1,10 @@
+<script>
 (function () {
   'use strict';
 
   var appState = {
-    route: { page: "home", kode: "", slug: "", appUrl: window.location.origin, setupNeeded: false },
-    data: { settings: {}, profil: { sambutan: {}, keunggulan: [] }, programs: [], berita: [], galeri: [], fasilitas: [], stats: {}, categories: { BERITA: [], GALERI: [], FASILITAS: [] } },
+    route: window.__INITIAL_ROUTE__ || { page: 'home', kode: '', slug: '', appUrl: '', setupNeeded: false },
+    data: window.__INITIAL_DATA__ || {},
     cache: {
       beritaList: {},
       beritaDetail: {},
@@ -56,45 +57,26 @@
     }, 4500);
   }
 
-  function parseUrlRoute() {
-    var qs = new URLSearchParams(window.location.search || '');
-    var path = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').toLowerCase();
-    var page = (qs.get('page') || path || 'home').toLowerCase();
-    if (page === 'index.html' || page === '') page = 'home';
-    return {
-      page: page,
-      kode: qs.get('kode') || '',
-      slug: qs.get('slug') || '',
-      appUrl: window.location.origin,
-      setupNeeded: false
-    };
-  }
-
   function callGas(methodName) {
     var args = Array.prototype.slice.call(arguments, 1);
-    if (!window.SRG_API) {
-      return Promise.reject(new Error('SRG_API belum dimuat.'));
-    }
-    switch (methodName) {
-      case 'getPublicBootstrapApi':
-        return window.SRG_API.get('bootstrap');
-      case 'getPublicBeritaList':
-        return window.SRG_API.get('beritaList', args[0] || {});
-      case 'getPublicBeritaDetail':
-        return window.SRG_API.get('beritaDetail', { slug: args[0] || '' });
-      case 'getPublicGaleriList':
-        return window.SRG_API.get('galeriList', args[0] || {});
-      case 'getPublicPpdbInfo':
-        return window.SRG_API.get('ppdbInfo');
-      case 'submitPpdbRegistration':
-        return window.SRG_API.post('submitPpdb', args[0] || {});
-      case 'downloadPpdbReceiptPdf':
-        return window.SRG_API.post('downloadPpdbPdf', { nomorRegistrasi: args[0] || '', authToken: args[1] || '' });
-      case 'submitContactMessage':
-        return window.SRG_API.post('submitContact', args[0] || {});
-      default:
-        return Promise.reject(new Error('Endpoint publik tidak dikenal: ' + methodName));
-    }
+    return new Promise(function (resolve, reject) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        var runner = google.script.run
+          .withSuccessHandler(function (res) {
+            resolve(res);
+          })
+          .withFailureHandler(function (err) {
+            reject(err || new Error('Gagal terhubung ke server.'));
+          });
+        if (typeof runner[methodName] === 'function') {
+          runner[methodName].apply(runner, args);
+        } else {
+          reject(new Error('Fungsi server tidak ditemukan: ' + methodName));
+        }
+      } else {
+        reject(new Error('Mode pratinjau lokal: fungsi server Google Apps Script (' + methodName + ') tidak aktif di luar Web App.'));
+      }
+    });
   }
 
   function formatWaUrl(rawPhone) {
@@ -151,7 +133,6 @@
     byId('nav-school-sub').textContent = subtitle;
     byId('footer-school-name').textContent = schoolName;
     byId('footer-desc').textContent = s.deskripsiFooter || 'Lembaga pendidikan kejuruan di Kabupaten Lampung Tengah, Provinsi Lampung.';
-    byId('footer-year').textContent = new Date().getFullYear();
     byId('footer-copyright').innerHTML = 'Copyright &copy; ' + new Date().getFullYear() + ' ' + esc(s.copyrightText || schoolName) + '. All Rights Reserved.';
 
     if (s.logoUrl) {
@@ -230,7 +211,10 @@
     byId('hero-headline').textContent = s.heroHeadline || 'Membangun Generasi Kompeten, Kreatif, dan Siap Menghadapi Masa Depan.';
     var heroDescText = s.heroDeskripsi || 'SMK Rifa Al Ghozali merupakan lembaga pendidikan kejuruan yang berkomitmen mempersiapkan generasi muda melalui pendidikan berkualitas, pengembangan keterampilan, kreativitas, dan kompetensi sesuai kebutuhan dunia kerja.';
     byId('hero-desc').innerHTML = buildReadMoreHtml(heroDescText, 260, true);
-    byId('hero-region-label').textContent = (s.kabupaten || 'Kabupaten Lampung Tengah') + ', ' + (s.provinsi || 'Provinsi Lampung');
+    var regionEl = byId('hero-region-label');
+    if (regionEl) {
+      regionEl.textContent = (s.kabupaten || 'Kabupaten Lampung Tengah') + ', ' + (s.provinsi || 'Provinsi Lampung');
+    }
 
     if (s.heroImageUrl) {
       var bgImg = byId('hero-bg-img');
@@ -1130,12 +1114,6 @@
     else if (route === 'ppdb') loadPpdbPage();
     else if (route === 'kontak') renderKontakPage();
 
-    if (!p.skipHistory && window.history && window.history.pushState) {
-      var nextUrl = route === "home" ? "/" : ("/?page=" + encodeURIComponent(route));
-      if (route === "program-detail" && p.kode) nextUrl = "/?page=program&kode=" + encodeURIComponent(p.kode);
-      else if (route === "berita-detail" && p.slug) nextUrl = "/?page=berita&slug=" + encodeURIComponent(p.slug);
-      window.history.pushState({ route: route, params: p }, "", nextUrl);
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
     refreshIcons();
   }
@@ -1232,7 +1210,23 @@
         return;
       }
 
-      
+      var admLink = e.target.closest('.portal-admin-link');
+      if (admLink && (!appState.route.appUrl || admLink.getAttribute('href') === 'javascript:void(0)')) {
+        e.preventDefault();
+        showToast('Membuka Portal Admin...', 'warning');
+        callGas('getAdminLoginHtml').then(function (res) {
+          if (res && res.success && res.data && res.data.html) {
+            document.open();
+            document.write(res.data.html);
+            document.close();
+          } else {
+            showToast('Gagal membuka Portal Admin.', 'error');
+          }
+        }).catch(function (err) {
+          showToast(err.message || 'Gagal membuka Portal Admin.', 'error');
+        });
+        return;
+      }
     });
 
     byId('mobile-menu-btn').addEventListener('click', function () {
@@ -1290,73 +1284,18 @@
     });
   }
 
-  function applyDynamicSeo(data) {
-    var s = (data && data.settings) || {};
-    if (s.namaSekolah) {
-      document.title = s.namaSekolah + ' — Website Resmi Sekolah';
-    }
-    if (s.faviconUrl && /\.(png|ico)(\?|$)/i.test(s.faviconUrl)) {
-      var link = document.querySelector('link[rel="icon"]') || document.createElement('link');
-      link.rel = 'icon';
-      link.href = s.faviconUrl;
-      document.head.appendChild(link);
-    }
-    var ld = byId('schema-org-ld');
-    if (ld) {
-      ld.textContent = JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
-        name: s.namaSekolah || 'SMK Rifa Al Ghozali',
-        description: s.heroDeskripsi || '',
-        address: {
-          '@type': 'PostalAddress',
-          streetAddress: s.alamat || '',
-          addressLocality: s.kabupaten || 'Kabupaten Lampung Tengah',
-          addressRegion: s.provinsi || 'Provinsi Lampung',
-          addressCountry: 'ID'
-        }
-      });
-    }
-  }
-
   function init() {
-    appState.route = parseUrlRoute();
     renderBrandAndShell();
     bindEvents();
 
-    window.addEventListener('popstate', function () {
-      var r = parseUrlRoute();
-      if (r.page === 'program' && r.kode) navigateTo('program-detail', { kode: r.kode, skipHistory: true });
-      else if (r.page === 'berita' && r.slug) navigateTo('berita-detail', { slug: r.slug, skipHistory: true });
-      else navigateTo(r.page || 'home', { skipHistory: true });
-    });
-
-    if (!window.SRG_API || !window.SRG_API.isConfigured()) {
-      var banner = byId('setup-alert-banner');
-      if (banner) {
-        banner.innerHTML = '<strong>Konfigurasi Diperlukan:</strong> Isi <code>GAS_API_URL</code> di file <code>js/config.js</code> dengan URL Web App Google Apps Script Anda (lihat <code>PANDUAN_DEPLOY_VERCEL.md</code>).';
-        banner.classList.remove('hidden');
-      }
-      navigateTo(appState.route.page || 'home', { kode: appState.route.kode, slug: appState.route.slug, skipHistory: true });
-      return;
+    var ir = appState.route || {};
+    if (ir.page === 'program' && ir.kode) {
+      navigateTo('program-detail', { kode: ir.kode });
+    } else if (ir.page === 'berita' && ir.slug) {
+      navigateTo('berita-detail', { slug: ir.slug });
+    } else {
+      navigateTo(ir.page || 'home', ir);
     }
-
-    callGas('getPublicBootstrapApi').then(function (res) {
-      if (res && res.success && res.data) {
-        appState.data = res.data;
-        renderBrandAndShell();
-        applyDynamicSeo(res.data);
-        var ir = appState.route;
-        if (ir.page === 'program' && ir.kode) navigateTo('program-detail', { kode: ir.kode, skipHistory: true });
-        else if (ir.page === 'berita' && ir.slug) navigateTo('berita-detail', { slug: ir.slug, skipHistory: true });
-        else navigateTo(ir.page || 'home', { skipHistory: true });
-      } else {
-        showToast((res && res.message) || 'Gagal memuat data sekolah dari server.', 'error');
-      }
-    }).catch(function (err) {
-      showToast(err.message || 'Tidak dapat terhubung ke Backend API Google Apps Script.', 'error');
-      navigateTo('home', { skipHistory: true });
-    });
   }
 
   if (document.readyState === 'loading') {
@@ -1365,3 +1304,4 @@
     init();
   }
 })();
+</script>
