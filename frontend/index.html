@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMK Rifa Al Ghozali — Website Resmi Sekolah</title>
+  <meta name="description" content="Website resmi SMK Rifa Al Ghozali, Kabupaten Lampung Tengah, Provinsi Lampung. Informasi profil, program keahlian FKK, DKV, PPLG, DPIB, berita, galeri, dan PPDB Online.">
+  <meta property="og:title" content="SMK Rifa Al Ghozali — Website Resmi Sekolah">
+  <meta property="og:description" content="Website resmi SMK Rifa Al Ghozali, Kabupaten Lampung Tengah, Provinsi Lampung.">
+  <meta property="og:type" content="website">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script id="schema-org-ld" type="application/ld+json">{}</script>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar-inner">
+      <a href="javascript:void(0)" class="brand-link" data-route="home">
+        <div class="brand-logo-wrap" id="nav-logo-wrap">
+          <svg id="nav-logo-fallback" viewBox="0 0 40 40" width="32" height="32" fill="none" aria-hidden="true">
+            <path d="M20 3L35 12V24C35 31 28.5 36 20 38C11.5 36 5 31 5 24V12L20 3Z" fill="#087F5B" stroke="#142B45" stroke-width="2"/>
+            <path d="M13 18L20 14L27 18L20 22L13 18Z" fill="#D5AC63"/>
+            <path d="M15 21V26C15 27.6 17.2 29 20 29C22.8 29 25 27.6 25 26V21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <img id="nav-logo-img" class="hidden" src="" alt="Logo SMK Rifa Al Ghozali">
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" id="nav-school-name">SMK Rifa Al Ghozali</span>
+          <span class="brand-subtitle" id="nav-school-sub">Sekolah Menengah Kejuruan</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navigasi Utama">
+        <a href="javascript:void(0)" class="nav-link active" data-route="home">Beranda</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="profil">Profil Sekolah</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="program">Program Keahlian</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="fasilitas">Fasilitas</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="berita">Berita</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="galeri">Galeri</a>
+        <a href="javascript:void(0)" class="nav-link" data-route="kontak">Kontak</a>
+        <button type="button" class="btn-ppdb-nav" data-route="ppdb">
+          <i data-lucide="file-plus-2" style="width:16px;height:16px;"></i>
+          <span>PPDB ONLINE</span>
+        </button>
+      </nav>
+
+      <button type="button" id="mobile-menu-btn" class="nav-mobile-toggle" aria-label="Buka Menu" aria-expanded="false">
+        <i data-lucide="menu" style="width:22px;height:22px;"></i>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <div class="mobile-nav-list">
+        <a href="javascript:void(0)" class="nav-link" data-route="home">Beranda <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="profil">Profil Sekolah <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="program">Program Keahlian <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="fasilitas">Fasilitas <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="berita">Berita <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="galeri">Galeri <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <a href="javascript:void(0)" class="nav-link" data-route="kontak">Kontak <i data-lucide="chevron-right" style="width:16px;height:16px;"></i></a>
+        <button type="button" class="btn-ppdb-nav" data-route="ppdb">
+          <i data-lucide="file-plus-2" style="width:17px;height:17px;"></i>
+          <span>PPDB ONLINE</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PEMBERITAHUAN JIKA DATABASE BELUM DIINISIALISASI -->
+  <div id="setup-alert-banner" class="hidden" style="background:#FFFBEB;border-bottom:1px solid #FDE68A;padding:12px 20px;text-align:center;color:#92400E;font-size:0.9rem;"></div>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main id="app-main">
+
+    <!-- ==================== HALAMAN BERANDA ==================== -->
+    <section id="view-home" class="page-view">
+
+      <!-- HERO SECTION -->
+      <div class="hero-section">
+        <img id="hero-bg-img" class="hero-bg-photo hidden" src="" alt="SMK Rifa Al Ghozali">
+        <div class="hero-overlay"></div>
+        <div class="hero-decor-grid"></div>
+        <div class="container hero-inner">
+          <div>
+            <div class="hero-label" id="hero-label">SELAMAT DATANG DI SMK RIFA AL GHOZALI</div>
+            <h1 class="hero-title" id="hero-headline">Membangun Generasi Kompeten, Kreatif, dan Siap Menghadapi Masa Depan.</h1>
+            <p class="hero-desc" id="hero-desc">SMK Rifa Al Ghozali merupakan lembaga pendidikan kejuruan yang berkomitmen mempersiapkan generasi muda melalui pendidikan berkualitas, pengembangan keterampilan, kreativitas, dan kompetensi sesuai kebutuhan dunia kerja.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-gold" data-route="profil">
+                <i data-lucide="compass" style="width:18px;height:18px;"></i>
+                <span>Jelajahi Sekolah</span>
+              </button>
+              <button type="button" class="btn btn-outline-light" data-route="ppdb">
+                <i data-lucide="user-plus" style="width:18px;height:18px;"></i>
+                <span>Daftar Sekarang (PPDB)</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-visual-card">
+            <div class="hero-visual-frame" id="hero-visual-frame">
+              <div class="visual-placeholder dark">
+                <i data-lucide="school" style="width:48px;height:48px;color:#D5AC63;"></i>
+                <strong style="font-family:Poppins,sans-serif;font-size:1.05rem;">SMK Rifa Al Ghozali</strong>
+                <small id="hero-region-label">Kabupaten Lampung Tengah, Provinsi Lampung</small>
+                <small style="opacity:0.7;">Foto utama sekolah dapat diunggah melalui Dashboard Admin.</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATISTIK SINGKAT -->
+      <div class="container hero-stats-wrapper">
+        <div class="stats-grid" id="home-stats-grid"></div>
+      </div>
+
+      <!-- SAMBUTAN KEPALA SEKOLAH -->
+      <section class="section">
+        <div class="container">
+          <div class="sambutan-grid">
+            <div class="sambutan-photo-card">
+              <div class="sambutan-photo-frame" id="home-kepsek-photo">
+                <div class="visual-placeholder">
+                  <i data-lucide="user-check" style="width:44px;height:44px;color:#087F5B;"></i>
+                  <strong>Foto Kepala Sekolah</strong>
+                  <small>Dapat diatur melalui Dashboard Admin.</small>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="section-eyebrow">Sambutan Pimpinan</div>
+              <h2 class="section-title" id="home-sambutan-title">Sambutan Kepala Sekolah</h2>
+              <div id="home-sambutan-body" style="color:var(--text-dark);white-space:pre-line;"></div>
+              <div class="signature-block">
+                <span class="signature-name" id="home-kepsek-name">-</span>
+                <span class="signature-role" id="home-kepsek-jabatan">Kepala SMK Rifa Al Ghozali</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM KEAHLIAN UNGGULAN -->
+      <section class="section section-soft">
+        <div class="container">
+          <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:100%;">
+            <div style="max-width:680px;">
+              <div class="section-eyebrow">Kompetensi Kejuruan</div>
+              <h2 class="section-title">Program Keahlian</h2>
+              <p class="section-desc">Empat program keahlian unggulan yang membekali peserta didik dengan keterampilan praktis dan kesiapan karier profesional.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-route="program">
+              <span>Lihat Semua Program</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="grid-2" id="home-programs-grid"></div>
+        </div>
+      </section>
+
+      <!-- MENGAPA MEMILIH SMK RIFA AL GHOZALI -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header center">
+            <div class="section-eyebrow" style="justify-content:center;">Keunggulan Kami</div>
+            <h2 class="section-title">Mengapa Memilih SMK Rifa Al Ghozali?</h2>
+            <p class="section-desc">Komitmen pendidikan kejuruan yang memadukan penguasaan kompetensi, pembentukan karakter, dan kesiapan dunia kerja.</p>
+          </div>
+          <div class="grid-3 keunggulan-grid" id="home-keunggulan-grid"></div>
+        </div>
+      </section>
+
+      <!-- FASILITAS SEKOLAH HIGHLIGHT -->
+      <section class="section section-soft">
+        <div class="container">
+          <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:100%;">
+            <div style="max-width:680px;">
+              <div class="section-eyebrow">Sarana &amp; Prasarana</div>
+              <h2 class="section-title">Fasilitas Pendidikan</h2>
+              <p class="section-desc">Fasilitas pembelajaran dan ruang praktik yang mendukung kegiatan belajar mengajar peserta didik.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-route="fasilitas">
+              <span>Lihat Semua Fasilitas</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="grid-3" id="home-fasilitas-grid"></div>
+        </div>
+      </section>
+
+      <!-- BERITA & INFORMASI TERBARU -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:100%;">
+            <div style="max-width:680px;">
+              <div class="section-eyebrow">Kabar Sekolah</div>
+              <h2 class="section-title">Berita &amp; Pengumuman Terbaru</h2>
+              <p class="section-desc">Informasi resmi seputar kegiatan siswa, akademik, prestasi, dan pengumuman sekolah.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-route="berita">
+              <span>Semua Berita</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="grid-3" id="home-berita-grid"></div>
+        </div>
+      </section>
+
+      <!-- GALERI KEGIATAN HIGHLIGHT -->
+      <section class="section section-soft">
+        <div class="container">
+          <div class="section-header" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;max-width:100%;">
+            <div style="max-width:680px;">
+              <div class="section-eyebrow">Dokumentasi Visual</div>
+              <h2 class="section-title">Galeri Kegiatan Sekolah</h2>
+              <p class="section-desc">Potret aktivitas pembelajaran, praktik kejuruan, serta kegiatan siswa di lingkungan sekolah.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-route="galeri">
+              <span>Buka Galeri Lengkap</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <div class="gallery-grid" id="home-galeri-grid"></div>
+        </div>
+      </section>
+
+      <!-- BANNER PROMOSI PPDB -->
+      <section class="section">
+        <div class="container">
+          <div class="ppdb-promo-box">
+            <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:32px;align-items:center;" class="ppdb-promo-inner">
+              <div>
+                <span class="badge badge-gold" id="home-ppdb-status-badge" style="margin-bottom:14px;">PPDB ONLINE</span>
+                <h2 style="color:#FFFFFF;font-size:clamp(1.6rem,3vw,2.25rem);margin-bottom:8px;">PENERIMAAN PESERTA DIDIK BARU</h2>
+                <p style="font-family:Poppins,sans-serif;font-weight:600;color:#F4D89E;font-size:1.05rem;margin-bottom:12px;">"Langkah Awal Menuju Masa Depan yang Lebih Baik Dimulai dari Sini."</p>
+                <p style="color:rgba(255,255,255,0.86);margin-bottom:22px;">Bergabunglah bersama SMK Rifa Al Ghozali dan kembangkan potensi, keterampilan, kreativitas, serta kompetensi melalui program keahlian pilihan.</p>
+                <div id="home-ppdb-programs-pills" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;"></div>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                  <button type="button" class="btn btn-gold" data-route="ppdb">
+                    <i data-lucide="arrow-up-right" style="width:18px;height:18px;"></i>
+                    <span>DAFTAR SEKARANG</span>
+                  </button>
+                  <button type="button" class="btn btn-outline-light" data-route="kontak">
+                    <i data-lucide="phone" style="width:17px;height:17px;"></i>
+                    <span>Hubungi Panitia</span>
+                  </button>
+                </div>
+              </div>
+              <div style="background:rgba(255,255,255,0.10);border:1px solid rgba(255,255,255,0.20);border-radius:16px;padding:24px;backdrop-filter:blur(8px);">
+                <h4 style="color:#FFFFFF;margin-bottom:14px;display:flex;align-items:center;gap:8px;">
+                  <i data-lucide="calendar-check" style="width:18px;height:18px;color:#D5AC63;"></i>
+                  <span>Informasi Pendaftaran</span>
+                </h4>
+                <div id="home-ppdb-summary-info" style="font-size:0.9rem;color:rgba(255,255,255,0.88);display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ==================== HALAMAN PROFIL ==================== -->
+    <section id="view-profil" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>Profil Sekolah</span>
+    </div>
+    <h1>Profil SMK Rifa Al Ghozali</h1>
+    <p>Mengenal lebih dekat sejarah, identitas resmi, visi, misi, tujuan, nilai-nilai, dan struktur organisasi sekolah.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="display:flex;flex-direction:column;gap:28px;">
+
+    <!-- IDENTITAS SEKOLAH -->
+    <div class="editorial-box">
+      <div class="section-eyebrow">Identitas Resmi</div>
+      <h2 style="font-size:1.45rem;margin-bottom:18px;">Identitas Satuan Pendidikan</h2>
+      <div class="grid-2" id="profil-identitas-grid" style="gap:14px;"></div>
+    </div>
+
+    <!-- SEJARAH SEKOLAH -->
+    <div class="editorial-box" id="profil-sejarah-box">
+      <div class="section-eyebrow">Latar Belakang</div>
+      <h2 style="font-size:1.45rem;margin-bottom:14px;" id="profil-sejarah-title">Sejarah Sekolah</h2>
+      <div id="profil-sejarah-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+    </div>
+
+    <!-- VISI & MISI -->
+    <div class="grid-2">
+      <div class="editorial-box" style="border-top:4px solid var(--emerald);">
+        <div class="section-eyebrow">Arah Pandang</div>
+        <h2 style="font-size:1.38rem;margin-bottom:12px;" id="profil-visi-title">Visi Sekolah</h2>
+        <div id="profil-visi-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+      </div>
+      <div class="editorial-box" style="border-top:4px solid var(--navy);">
+        <div class="section-eyebrow">Langkah Strategis</div>
+        <h2 style="font-size:1.38rem;margin-bottom:12px;" id="profil-misi-title">Misi Sekolah</h2>
+        <div id="profil-misi-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+      </div>
+    </div>
+
+    <!-- TUJUAN & NILAI-NILAI -->
+    <div class="grid-2">
+      <div class="editorial-box">
+        <div class="section-eyebrow">Capaian Pendidikan</div>
+        <h2 style="font-size:1.38rem;margin-bottom:12px;" id="profil-tujuan-title">Tujuan Sekolah</h2>
+        <div id="profil-tujuan-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+      </div>
+      <div class="editorial-box">
+        <div class="section-eyebrow">Karakter &amp; Budaya</div>
+        <h2 style="font-size:1.38rem;margin-bottom:12px;" id="profil-nilai-title">Nilai-Nilai Sekolah</h2>
+        <div id="profil-nilai-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+      </div>
+    </div>
+
+    <!-- STRUKTUR ORGANISASI -->
+    <div class="editorial-box">
+      <div class="section-eyebrow">Tata Kelola</div>
+      <h2 style="font-size:1.45rem;margin-bottom:14px;" id="profil-struktur-title">Struktur Organisasi</h2>
+      <div id="profil-struktur-image-wrap" class="hidden" style="margin-bottom:18px;border-radius:12px;overflow:hidden;border:1px solid var(--border-light);">
+        <img id="profil-struktur-img" src="" alt="Struktur Organisasi SMK Rifa Al Ghozali" style="width:100%;max-height:560px;object-fit:contain;background:#F8FAFC;">
+      </div>
+      <div id="profil-struktur-content" style="white-space:pre-line;color:var(--text-dark);"></div>
+    </div>
+
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== HALAMAN PROGRAM KEAHLIAN ==================== -->
+    <section id="view-program" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>Program Keahlian</span>
+    </div>
+    <h1>Program Keahlian</h1>
+    <p>Pilihan kompetensi keahlian di SMK Rifa Al Ghozali untuk menyiapkan lulusan yang terampil, berkarakter, dan siap berkarya.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" id="program-list-grid"></div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== DETAIL PROGRAM KEAHLIAN ==================== -->
+    <section id="view-program-detail" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <a href="javascript:void(0)" data-route="program">Program Keahlian</a>
+      <span>/</span>
+      <span id="prog-detail-crumb">Detail Program</span>
+    </div>
+    <span class="badge badge-gold" id="prog-detail-badge" style="margin-bottom:10px;">KODE</span>
+    <h1 id="prog-detail-title">Nama Program Keahlian</h1>
+    <p id="prog-detail-subtitle">SMK Rifa Al Ghozali</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="margin-bottom:22px;">
+      <button type="button" class="btn btn-outline btn-sm" data-route="program">
+        <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+        <span>Kembali ke Daftar Program</span>
+      </button>
+    </div>
+
+    <div class="grid-2" style="align-items:start;gap:32px;">
+      <div>
+        <div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border-light);box-shadow:var(--shadow-sm);margin-bottom:24px;" id="prog-detail-media"></div>
+        <div class="editorial-box">
+          <div class="section-eyebrow">Gambaran Umum</div>
+          <h3 style="margin-bottom:10px;">Tentang Program Keahlian</h3>
+          <p id="prog-detail-desc" style="margin:0;white-space:pre-line;color:var(--text-dark);"></p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div class="editorial-box" style="border-left:4px solid var(--emerald);">
+          <div class="section-eyebrow">Materi Pembelajaran</div>
+          <h3 style="margin-bottom:14px;">Kompetensi yang Dipelajari</h3>
+          <ul class="program-list-mini" id="prog-detail-kompetensi" style="gap:10px;"></ul>
+        </div>
+
+        <div class="editorial-box" style="border-left:4px solid var(--gold);">
+          <div class="section-eyebrow">Peluang Masa Depan</div>
+          <h3 style="margin-bottom:14px;">Prospek Bidang Pekerjaan &amp; Karier</h3>
+          <ul class="program-list-mini" id="prog-detail-prospek" style="gap:10px;"></ul>
+        </div>
+
+        <div style="background:linear-gradient(135deg,var(--navy),var(--emerald-dark));color:#FFF;padding:24px;border-radius:var(--radius-md);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <h4 style="color:#FFF;margin-bottom:4px;">Tertarik dengan program ini?</h4>
+            <div style="font-size:0.88rem;color:rgba(255,255,255,0.84);">Cek informasi PPDB Online SMK Rifa Al Ghozali.</div>
+          </div>
+          <button type="button" class="btn btn-gold btn-sm" data-route="ppdb">
+            <span>Daftar PPDB</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== HALAMAN FASILITAS ==================== -->
+    <section id="view-fasilitas" class="page-view hidden">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="javascript:void(0)" data-route="home">Beranda</a>
+            <span>/</span>
+            <span>Fasilitas Sekolah</span>
+          </div>
+          <h1>Fasilitas Pendidikan</h1>
+          <p>Sarana dan prasarana pendidikan yang dimiliki SMK Rifa Al Ghozali untuk menunjang pembelajaran teori dan praktik kejuruan.</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar" id="fasilitas-filter-bar"></div>
+          <div class="grid-3" id="fasilitas-full-grid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== HALAMAN BERITA ==================== -->
+    <section id="view-berita" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>Berita &amp; Informasi</span>
+    </div>
+    <h1>Berita &amp; Pengumuman Sekolah</h1>
+    <p>Portal informasi resmi kegiatan siswa, prestasi, pengumuman akademik, dan agenda sekolah.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;">
+      <div class="filter-bar" id="berita-filter-bar" style="margin-bottom:0;"></div>
+      <form id="berita-search-form" style="display:flex;gap:8px;min-width:260px;flex:0 1 340px;">
+        <input type="search" id="berita-search-input" class="form-control" placeholder="Cari judul atau topik berita..." style="min-height:40px;">
+        <button type="submit" class="btn btn-primary btn-sm">Cari</button>
+      </form>
+    </div>
+
+    <div class="grid-3" id="berita-list-grid"></div>
+    <div id="berita-pagination" style="display:flex;justify-content:center;gap:8px;margin-top:34px;flex-wrap:wrap;"></div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== DETAIL BERITA ==================== -->
+    <section id="view-berita-detail" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <a href="javascript:void(0)" data-route="berita">Berita</a>
+      <span>/</span>
+      <span id="berita-detail-crumb">Detail</span>
+    </div>
+    <span class="badge badge-gold" id="berita-detail-cat" style="margin-bottom:10px;">Kategori</span>
+    <h1 id="berita-detail-title">Judul Berita</h1>
+    <p id="berita-detail-date" style="font-size:0.9rem;"></p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="max-width:920px;">
+    <div style="margin-bottom:20px;">
+      <button type="button" class="btn btn-outline btn-sm" data-route="berita">
+        <i data-lucide="arrow-left" style="width:16px;height:16px;"></i>
+        <span>Kembali ke Daftar Berita</span>
+      </button>
+    </div>
+
+    <article class="editorial-box">
+      <div id="berita-detail-img-wrap" class="hidden" style="margin-bottom:24px;border-radius:14px;overflow:hidden;border:1px solid var(--border-light);">
+        <img id="berita-detail-img" src="" alt="" style="width:100%;max-height:480px;object-fit:cover;">
+      </div>
+
+      <div id="berita-detail-body" class="article-content"></div>
+
+      <div style="margin-top:32px;padding-top:20px;border-top:1px solid var(--border-light);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <span style="font-size:0.9rem;font-weight:600;color:var(--navy);">Bagikan Informasi Ini:</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" id="berita-share-copy" class="btn btn-outline btn-sm">
+            <i data-lucide="link" style="width:15px;height:15px;"></i>
+            <span>Salin Tautan</span>
+          </button>
+          <a id="berita-share-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            <i data-lucide="share-2" style="width:15px;height:15px;"></i>
+            <span>Bagikan ke WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div style="margin-top:46px;" id="berita-related-wrap">
+      <h3 style="margin-bottom:18px;">Berita Terkait</h3>
+      <div class="grid-3" id="berita-related-grid"></div>
+    </div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== HALAMAN GALERI ==================== -->
+    <section id="view-galeri" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>Galeri Kegiatan</span>
+    </div>
+    <h1>Galeri Kegiatan Sekolah</h1>
+    <p>Dokumentasi kegiatan pembelajaran, praktik kejuruan, ekstrakurikuler, kunjungan industri, dan aktivitas siswa.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="filter-bar" id="galeri-filter-bar"></div>
+    <div class="gallery-grid" id="galeri-full-grid"></div>
+    <div id="galeri-pagination" style="display:flex;justify-content:center;gap:8px;margin-top:34px;flex-wrap:wrap;"></div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== HALAMAN PPDB ONLINE ==================== -->
+    <section id="view-ppdb" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>PPDB Online</span>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px;">
+      <span class="badge badge-gold" id="ppdb-page-status-badge">STATUS PPDB</span>
+      <span class="badge" style="background:rgba(255,255,255,0.16);color:#FFFFFF;" id="ppdb-page-tahun-badge">Tahun Ajaran</span>
+    </div>
+    <h1>Penerimaan Peserta Didik Baru (PPDB)</h1>
+    <p>Informasi resmi pendaftaran dan formulir pendaftaran calon peserta didik baru SMK Rifa Al Ghozali secara online.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container" style="display:flex;flex-direction:column;gap:32px;">
+
+    <!-- INFORMASI PPDB -->
+    <div class="grid-2" style="align-items:start;">
+      <div class="editorial-box">
+        <div class="section-eyebrow">Informasi Resmi</div>
+        <h2 style="font-size:1.38rem;margin-bottom:16px;">Jadwal &amp; Ketentuan Pendaftaran</h2>
+        <div id="ppdb-info-details" style="display:flex;flex-direction:column;gap:14px;font-size:0.94rem;"></div>
+      </div>
+
+      <div class="editorial-box">
+        <div class="section-eyebrow">Pilihan Jurusan</div>
+        <h2 style="font-size:1.38rem;margin-bottom:16px;">Program Keahlian Tersedia</h2>
+        <div id="ppdb-info-programs" style="display:flex;flex-direction:column;gap:10px;"></div>
+      </div>
+    </div>
+
+    <!-- JIKA PPDB DITUTUP -->
+    <div id="ppdb-closed-notice" class="editorial-box hidden" style="text-align:center;padding:42px 24px;border:2px solid var(--border-light);background:var(--soft-bg);">
+      <div style="width:58px;height:58px;border-radius:50%;background:#FEF2F2;color:#DC2626;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;">
+        <i data-lucide="lock" style="width:28px;height:28px;"></i>
+      </div>
+      <h3 style="margin-bottom:8px;">Pendaftaran PPDB Online Sedang Ditutup</h3>
+      <p style="max-width:560px;margin:0 auto 18px;color:var(--text-secondary);">Saat ini formulir pendaftaran belum dibuka atau masa pendaftaran telah berakhir. Silakan pantau halaman pengumuman atau hubungi panitia sekolah untuk informasi jadwal terbaru.</p>
+      <button type="button" class="btn btn-outline btn-sm" data-route="kontak">Hubungi Panitia Sekolah</button>
+    </div>
+
+    <!-- FORMULIR PENDAFTARAN MULTI-STEP -->
+    <div id="ppdb-form-wrapper" class="form-card hidden">
+      <div style="margin-bottom:22px;">
+        <div class="section-eyebrow">Formulir Online</div>
+        <h2 style="font-size:1.48rem;margin-bottom:6px;">Formulir Pendaftaran Calon Siswa</h2>
+        <p style="color:var(--text-secondary);margin:0;font-size:0.92rem;">Lengkapi data dengan benar melalui 4 tahapan berikut. Data pribadi Anda dijaga kerahasiaannya sesuai Kebijakan Privasi sekolah.</p>
+      </div>
+
+      <div class="stepper" id="ppdb-stepper">
+        <div class="step-pill active" data-step-ind="1">
+          <span class="step-num">1</span>
+          <span class="step-label">Data Calon Siswa</span>
+        </div>
+        <div class="step-pill" data-step-ind="2">
+          <span class="step-num">2</span>
+          <span class="step-label">Orang Tua / Wali</span>
+        </div>
+        <div class="step-pill" data-step-ind="3">
+          <span class="step-num">3</span>
+          <span class="step-label">Program Keahlian</span>
+        </div>
+        <div class="step-pill" data-step-ind="4">
+          <span class="step-num">4</span>
+          <span class="step-label">Ringkasan &amp; Kirim</span>
+        </div>
+      </div>
+
+      <form id="ppdb-form" novalidate>
+        <input type="text" id="ppdb-hp-trap" name="websiteHp" class="hp-field" tabindex="-1" autocomplete="off">
+
+        <!-- TAHAP 1: DATA CALON SISWA -->
+        <div class="ppdb-step-pane" data-step="1">
+          <h3 style="font-size:1.12rem;margin-bottom:16px;">Tahap 1: Data Calon Siswa</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-nama">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="ppdb-nama" class="form-control" placeholder="Sesuai ijazah / akta kelahiran" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-nisn">NISN (10 Digit) <span class="req">*</span></label>
+              <input type="text" id="ppdb-nisn" class="form-control" inputmode="numeric" maxlength="10" placeholder="Contoh: 0081234567" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-jk">Jenis Kelamin <span class="req">*</span></label>
+              <select id="ppdb-jk" class="form-control" required>
+                <option value="">-- Pilih Jenis Kelamin --</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-tempat-lahir">Tempat Lahir <span class="req">*</span></label>
+              <input type="text" id="ppdb-tempat-lahir" class="form-control" placeholder="Kabupaten / Kota lahir" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-tgl-lahir">Tanggal Lahir <span class="req">*</span></label>
+              <input type="date" id="ppdb-tgl-lahir" class="form-control" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-asal-sekolah">Asal Sekolah (SMP/MTs) <span class="req">*</span></label>
+              <input type="text" id="ppdb-asal-sekolah" class="form-control" placeholder="Nama SMP / MTs asal" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-alamat">Alamat Lengkap Calon Siswa <span class="req">*</span></label>
+              <textarea id="ppdb-alamat" class="form-control" placeholder="Jalan / Dusun, Kampung/Desa, Kecamatan, Kabupaten" required></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-wa">Nomor WhatsApp Aktif <span class="req">*</span></label>
+              <input type="tel" id="ppdb-wa" class="form-control" inputmode="tel" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-email">Email (Opsional)</label>
+              <input type="email" id="ppdb-email" class="form-control" inputmode="email" placeholder="nama@email.com">
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-top:24px;">
+            <button type="button" class="btn btn-primary" data-ppdb-next="2">
+              <span>Lanjut ke Tahap 2</span>
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAHAP 2: DATA ORANG TUA / WALI -->
+        <div class="ppdb-step-pane hidden" data-step="2">
+          <h3 style="font-size:1.12rem;margin-bottom:16px;">Tahap 2: Data Orang Tua / Wali</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="ppdb-ayah">Nama Ayah <span class="req">*</span></label>
+              <input type="text" id="ppdb-ayah" class="form-control" placeholder="Nama lengkap ayah" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="ppdb-ibu">Nama Ibu atau Wali <span class="req">*</span></label>
+              <input type="text" id="ppdb-ibu" class="form-control" placeholder="Nama lengkap ibu / wali" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-wa-ortu">Nomor WhatsApp Orang Tua / Wali <span class="req">*</span></label>
+              <input type="tel" id="ppdb-wa-ortu" class="form-control" inputmode="tel" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-alamat-ortu">Alamat Orang Tua / Wali (Opsional jika berbeda)</label>
+              <textarea id="ppdb-alamat-ortu" class="form-control" placeholder="Kosongkan jika sama dengan alamat calon siswa"></textarea>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" data-ppdb-prev="1">
+              <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+              <span>Kembali</span>
+            </button>
+            <button type="button" class="btn btn-primary" data-ppdb-next="3">
+              <span>Lanjut ke Tahap 3</span>
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAHAP 3: PILIHAN PROGRAM KEAHLIAN -->
+        <div class="ppdb-step-pane hidden" data-step="3">
+          <h3 style="font-size:1.12rem;margin-bottom:16px;">Tahap 3: Pilihan Program Keahlian</h3>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-pilihan1">Pilihan Pertama (Utama) <span class="req">*</span></label>
+              <select id="ppdb-pilihan1" class="form-control" required></select>
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="ppdb-pilihan2">Pilihan Kedua (Opsional)</label>
+              <select id="ppdb-pilihan2" class="form-control"></select>
+              <span class="form-hint">Pilihan kedua tidak boleh sama dengan pilihan pertama.</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" data-ppdb-prev="2">
+              <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+              <span>Kembali</span>
+            </button>
+            <button type="button" class="btn btn-primary" data-ppdb-next="4">
+              <span>Tinjau Ringkasan</span>
+              <i data-lucide="arrow-right" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAHAP 4: RINGKASAN & PERSETUJUAN -->
+        <div class="ppdb-step-pane hidden" data-step="4">
+          <h3 style="font-size:1.12rem;margin-bottom:14px;">Tahap 4: Ringkasan Data &amp; Persetujuan</h3>
+          <div id="ppdb-review-box" style="background:var(--soft-bg);border:1px solid var(--border-light);border-radius:12px;padding:18px;margin-bottom:18px;"></div>
+
+          <label style="display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:10px;background:#F8FAFC;border:1px solid var(--border-light);cursor:pointer;">
+            <input type="checkbox" id="ppdb-persetujuan" style="width:20px;height:20px;margin-top:2px;flex-shrink:0;" required>
+            <span style="font-size:0.9rem;color:var(--text-dark);">
+              Saya menyatakan bahwa data yang diisikan adalah benar dan menyetujui penggunaan data tersebut oleh panitia PPDB SMK Rifa Al Ghozali untuk proses penerimaan peserta didik baru sesuai <a href="javascript:void(0)" data-route="privasi" style="color:var(--emerald);font-weight:600;text-decoration:underline;">Kebijakan Privasi</a>.
+            </span>
+          </label>
+
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" data-ppdb-prev="3">
+              <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+              <span>Kembali</span>
+            </button>
+            <button type="submit" id="ppdb-submit-btn" class="btn btn-primary">
+              <i data-lucide="send" style="width:18px;height:18px;"></i>
+              <span>Kirim Pendaftaran</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- HALAMAN SUKSES PENDAFTARAN -->
+    <div id="ppdb-success-card" class="form-card print-receipt hidden">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div style="width:62px;height:62px;border-radius:50%;background:var(--emerald-soft);color:var(--emerald);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+          <i data-lucide="check-circle-2" style="width:34px;height:34px;"></i>
+        </div>
+        <h2 style="margin-bottom:6px;">Pendaftaran PPDB Berhasil!</h2>
+        <p style="color:var(--text-secondary);margin:0;">Simpan nomor registrasi dan unduh bukti pendaftaran resmi Anda di bawah ini.</p>
+      </div>
+
+      <div style="background:var(--soft-bg);border:2px solid var(--emerald);border-radius:14px;padding:18px;text-align:center;margin-bottom:22px;">
+        <div style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--emerald-dark);">Nomor Registrasi Anda</div>
+        <div id="ppdb-result-regno" style="font-family:Poppins,sans-serif;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:800;color:var(--navy);margin-top:4px;"></div>
+        <div id="ppdb-result-date" style="font-size:0.84rem;color:var(--text-secondary);margin-top:4px;"></div>
+      </div>
+
+      <div id="ppdb-result-summary" style="margin-bottom:22px;"></div>
+
+      <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:12px;padding:16px;margin-bottom:24px;font-size:0.9rem;color:#78350F;">
+        <strong>Petunjuk Langkah Berikutnya:</strong>
+        <ol style="margin:8px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:4px;">
+          <li>Unduh atau cetak bukti pendaftaran ini sebagai dokumen resmi pendaftaran online.</li>
+          <li>Siapkan berkas persyaratan sesuai ketentuan yang tercantum pada informasi PPDB sekolah.</li>
+          <li>Tunggu verifikasi panitia PPDB dan pantau informasi resmi dari sekolah.</li>
+        </ol>
+      </div>
+
+      <div class="no-print" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+        <button type="button" id="ppdb-download-pdf-btn" class="btn btn-primary">
+          <i data-lucide="file-down" style="width:18px;height:18px;"></i>
+          <span>Download Bukti PDF</span>
+        </button>
+        <button type="button" id="ppdb-print-btn" class="btn btn-navy">
+          <i data-lucide="printer" style="width:18px;height:18px;"></i>
+          <span>Cetak Bukti</span>
+        </button>
+        <button type="button" class="btn btn-outline" data-route="home">
+          <span>Kembali ke Beranda</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== HALAMAN KONTAK ==================== -->
+    <section id="view-kontak" class="page-view hidden">
+      <div class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="javascript:void(0)" data-route="home">Beranda</a>
+      <span>/</span>
+      <span>Kontak &amp; Lokasi</span>
+    </div>
+    <h1>Kontak &amp; Lokasi Sekolah</h1>
+    <p>Media komunikasi resmi antara SMK Rifa Al Ghozali dengan calon peserta didik, orang tua, dan masyarakat.</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="grid-2" style="align-items:start;gap:30px;">
+
+      <!-- INFORMASI KONTAK & PETA -->
+      <div style="display:flex;flex-direction:column;gap:22px;">
+        <div class="editorial-box">
+          <div class="section-eyebrow">Informasi Kontak</div>
+          <h2 style="font-size:1.38rem;margin-bottom:16px;">Hubungi SMK Rifa Al Ghozali</h2>
+          <div id="kontak-info-list" style="display:flex;flex-direction:column;gap:14px;"></div>
+          <div id="kontak-wa-cta-wrap" class="hidden" style="margin-top:20px;">
+            <a id="kontak-wa-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+              <i data-lucide="message-circle" style="width:18px;height:18px;"></i>
+              <span>Chat WhatsApp Sekolah</span>
+            </a>
+          </div>
+          <div class="social-row" id="kontak-socials"></div>
+        </div>
+
+        <div id="kontak-maps-card" class="editorial-box hidden" style="padding:14px;">
+          <div style="font-weight:600;color:var(--navy);margin-bottom:10px;padding:4px 6px;">Peta Lokasi Sekolah</div>
+          <div id="kontak-maps-frame" style="border-radius:10px;overflow:hidden;border:1px solid var(--border-light);aspect-ratio:16/10;background:var(--soft-bg);"></div>
+        </div>
+      </div>
+
+      <!-- FORMULIR PESAN -->
+      <div class="form-card">
+        <div class="section-eyebrow">Kirim Pesan</div>
+        <h2 style="font-size:1.38rem;margin-bottom:6px;">Formulir Pesan Masyarakat</h2>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px;">Sampaikan pertanyaan seputar informasi sekolah, program keahlian, maupun PPDB.</p>
+
+        <form id="kontak-form" novalidate>
+          <input type="text" id="msg-hp-trap" name="websiteHp" class="hp-field" tabindex="-1" autocomplete="off">
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="form-group">
+              <label class="form-label" for="msg-nama">Nama Lengkap <span class="req">*</span></label>
+              <input type="text" id="msg-nama" class="form-control" placeholder="Nama Anda" required>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="msg-wa">Nomor WhatsApp</label>
+                <input type="tel" id="msg-wa" class="form-control" inputmode="tel" placeholder="08xxxxxxxxxx">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="msg-email">Email</label>
+                <input type="email" id="msg-email" class="form-control" inputmode="email" placeholder="nama@email.com">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="msg-subjek">Subjek <span class="req">*</span></label>
+              <input type="text" id="msg-subjek" class="form-control" placeholder="Topik pertanyaan Anda" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="msg-pesan">Isi Pesan <span class="req">*</span></label>
+              <textarea id="msg-pesan" class="form-control" placeholder="Tuliskan pesan Anda secara jelas..." required></textarea>
+            </div>
+            <button type="submit" id="msg-submit-btn" class="btn btn-primary">
+              <i data-lucide="send" style="width:18px;height:18px;"></i>
+              <span>Kirim Pesan</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    </section>
+
+    <!-- ==================== KEBIJAKAN PRIVASI ==================== -->
+    <section id="view-privasi" class="page-view hidden">
+      <div class="page-banner">
+        <div class="container">
+          <div class="breadcrumb">
+            <a href="javascript:void(0)" data-route="home">Beranda</a>
+            <span>/</span>
+            <span>Kebijakan Privasi</span>
+          </div>
+          <h1>Kebijakan Privasi</h1>
+          <p>Komitmen SMK Rifa Al Ghozali dalam melindungi data pribadi calon peserta didik, orang tua/wali, dan pengunjung website.</p>
+        </div>
+      </div>
+      <section class="section">
+        <div class="container" style="max-width:860px;">
+          <div class="editorial-box article-content">
+            <h3>1. Tujuan Pengumpulan Data</h3>
+            <p>Website Resmi SMK Rifa Al Ghozali mengumpulkan data pribadi secara terbatas melalui formulir Penerimaan Peserta Didik Baru (PPDB) Online dan formulir Kontak hanya untuk keperluan administrasi penerimaan siswa baru, verifikasi berkas pendaftaran, serta layanan komunikasi resmi antara sekolah dan masyarakat.</p>
+            <h3>2. Jenis Data yang Dikumpulkan</h3>
+            <p>Data yang dikumpulkan pada layanan PPDB meliputi identitas calon peserta didik (nama lengkap, NISN, tempat dan tanggal lahir, asal sekolah, alamat, kontak WhatsApp/email), data orang tua/wali, serta pilihan program keahlian. Pada layanan Kontak, data meliputi nama, kontak yang dapat dihubungi, dan isi pesan.</p>
+            <h3>3. Penyimpanan dan Keamanan Data</h3>
+            <p>Seluruh data pendaftar dan pesan disimpan pada sistem basis data resmi yang dikelola oleh pihak sekolah. Data pribadi calon peserta didik bersifat rahasia, tidak dipublikasikan secara terbuka di halaman publik, dan hanya dapat diakses oleh administrator sekolah atau panitia PPDB yang berwenang.</p>
+            <h3>4. Penggunaan dan Pembagian Data</h3>
+            <p>SMK Rifa Al Ghozali tidak memperjualbelikan atau membagikan data pribadi pendaftar kepada pihak ketiga di luar kepentingan resmi penyelenggaraan pendidikan dan ketentuan peraturan perundang-undangan yang berlaku.</p>
+            <h3>5. Pembaruan atau Penghapusan Data</h3>
+            <p>Calon peserta didik maupun orang tua/wali dapat menghubungi panitia PPDB atau pihak sekolah melalui halaman Kontak resmi apabila terdapat kesalahan pengisian data atau kebutuhan klarifikasi administrasi.</p>
+          </div>
+        </div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <div class="brand-logo-wrap" style="width:46px;height:46px;">
+              <svg id="footer-logo-fallback" viewBox="0 0 40 40" width="30" height="30" fill="none" aria-hidden="true">
+                <path d="M20 3L35 12V24C35 31 28.5 36 20 38C11.5 36 5 31 5 24V12L20 3Z" fill="#087F5B" stroke="#142B45" stroke-width="2"/>
+                <path d="M13 18L20 14L27 18L20 22L13 18Z" fill="#D5AC63"/>
+                <path d="M15 21V26C15 27.6 17.2 29 20 29C22.8 29 25 27.6 25 26V21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <img id="footer-logo-img" class="hidden" src="" alt="Logo SMK Rifa Al Ghozali">
+            </div>
+            <div>
+              <div style="font-family:Poppins,sans-serif;font-weight:700;color:#FFFFFF;font-size:1.05rem;" id="footer-school-name">SMK Rifa Al Ghozali</div>
+              <div style="font-size:0.78rem;color:#D5AC63;">Kabupaten Lampung Tengah, Lampung</div>
+            </div>
+          </div>
+          <p id="footer-desc" style="font-size:0.9rem;color:rgba(255,255,255,0.75);margin:0;">Lembaga pendidikan kejuruan di Kabupaten Lampung Tengah, Provinsi Lampung.</p>
+          <div class="social-row" id="footer-socials"></div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Website</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" data-route="home">Beranda</a></li>
+            <li><a href="javascript:void(0)" data-route="profil">Profil Sekolah</a></li>
+            <li><a href="javascript:void(0)" data-route="fasilitas">Fasilitas Sekolah</a></li>
+            <li><a href="javascript:void(0)" data-route="berita">Berita &amp; Pengumuman</a></li>
+            <li><a href="javascript:void(0)" data-route="galeri">Galeri Kegiatan</a></li>
+            <li><a href="javascript:void(0)" data-route="ppdb">PPDB Online</a></li>
+            <li><a href="javascript:void(0)" data-route="kontak">Kontak &amp; Lokasi</a></li>
+            <li><a href="/admin" class="portal-admin-link">Portal Admin</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Program Keahlian</h4>
+          <ul class="footer-links" id="footer-program-links"></ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Kontak Sekolah</h4>
+          <div id="footer-contact-list" style="display:flex;flex-direction:column;gap:10px;font-size:0.9rem;color:rgba(255,255,255,0.78);"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div id="footer-copyright">Copyright &copy; <span id="footer-year"></span> SMK Rifa Al Ghozali. All Rights Reserved.</div>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+          <a href="javascript:void(0)" data-route="privasi" style="text-decoration:underline;">Kebijakan Privasi</a>
+          <a href="/admin" class="portal-admin-link" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,0.10);color:#FFFFFF;font-weight:600;">
+            <i data-lucide="shield-check" style="width:14px;height:14px;color:#D5AC63;"></i>
+            <span>Portal Admin</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP & BACK TO TOP -->
+  <div class="floating-actions no-print">
+    <a id="floating-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="fab-wa hidden" aria-label="Chat WhatsApp Sekolah">
+      <i data-lucide="message-circle" style="width:19px;height:19px;"></i>
+      <span>Hubungi Kami</span>
+    </a>
+    <button type="button" id="back-to-top-btn" class="fab-top" aria-label="Kembali ke atas">
+      <i data-lucide="arrow-up" style="width:20px;height:20px;"></i>
+    </button>
+  </div>
+
+  <!-- Components.html: Toast Notifikasi, Lightbox Galeri, Modal Konfirmasi & Setup Info -->
+<div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+<!-- Lightbox Galeri -->
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+  <div class="lightbox-panel">
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Foto Kegiatan">
+    </div>
+    <div class="lightbox-bar">
+      <div>
+        <div id="lightbox-cat" style="font-size:0.75rem;color:#D5AC63;font-weight:600;"></div>
+        <div id="lightbox-title" style="font-size:1rem;font-weight:600;"></div>
+        <div id="lightbox-date" style="font-size:0.8rem;color:#94A3B8;"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="lightbox-prev" class="btn btn-sm btn-outline-light" title="Sebelumnya">
+          <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
+        </button>
+        <button type="button" id="lightbox-next" class="btn btn-sm btn-outline-light" title="Berikutnya">
+          <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+        </button>
+        <button type="button" id="lightbox-close" class="btn btn-sm btn-gold">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Umum -->
+<div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="modal-panel">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#FEF2F2;color:#DC2626;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i data-lucide="alert-triangle" style="width:22px;height:22px;"></i>
+      </div>
+      <div>
+        <h3 id="confirm-modal-title" style="margin:0;font-size:1.1rem;">Konfirmasi Tindakan</h3>
+      </div>
+    </div>
+    <p id="confirm-modal-message" style="color:#475569;margin-bottom:22px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" id="confirm-modal-cancel" class="btn btn-outline btn-sm">Batal</button>
+      <button type="button" id="confirm-modal-ok" class="btn btn-danger btn-sm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/public.js"></script>
+</body>
+</html>

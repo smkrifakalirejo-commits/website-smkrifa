@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Administrator — SMK Rifa Al Ghozali</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div id="admin-login-screen" class="login-shell">
+    <div class="login-card">
+      <div style="text-align:center;margin-bottom:24px;">
+        <div class="brand-logo-wrap" style="width:62px;height:62px;margin:0 auto 12px;border-radius:14px;">
+          <img id="login-logo-img" class="hidden" src="" alt="Logo SMK Rifa Al Ghozali">
+          <svg id="login-logo-fallback" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+            <path d="M20 3L35 12V24C35 31 28.5 36 20 38C11.5 36 5 31 5 24V12L20 3Z" fill="#087F5B" stroke="#142B45" stroke-width="2"/>
+            <path d="M13 18L20 14L27 18L20 22L13 18Z" fill="#D5AC63"/>
+            <path d="M15 21V26C15 27.6 17.2 29 20 29C22.8 29 25 27.6 25 26V21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 style="font-size:1.38rem;margin-bottom:4px;">Portal Administrator</h1>
+        <p id="login-school-name" style="font-size:0.86rem;color:#718096;margin:0;">SMK Rifa Al Ghozali</p>
+      </div>
+      <div id="login-alert" class="hidden" style="background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;border-radius:10px;padding:10px 14px;font-size:0.86rem;margin-bottom:16px;"></div>
+      <form id="admin-login-form" novalidate>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-group">
+            <label class="form-label" for="login-username">Username</label>
+            <input type="text" id="login-username" class="form-control" autocomplete="username" placeholder="Masukkan username admin" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" autocomplete="current-password" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">
+            <i data-lucide="log-in" style="width:18px;height:18px;"></i>
+            <span>Masuk ke Dashboard</span>
+          </button>
+        </div>
+      </form>
+      <div style="margin-top:22px;padding-top:16px;border-top:1px solid #E2E8F0;display:flex;justify-content:space-between;align-items:center;font-size:0.82rem;color:#718096;">
+        <a href="/" style="color:#087F5B;font-weight:600;">&larr; Kembali ke Website</a>
+        <span>Sesi Terenkripsi</span>
+      </div>
+    </div>
+  </div>
+  <div id="admin-mount" class="hidden">
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside id="admin-sidebar" class="admin-sidebar no-print">
+    <div class="admin-brand">
+      <div class="brand-logo-wrap" style="width:40px;height:40px;">
+        <img id="adm-sidebar-logo-img" class="hidden" src="" alt="Logo"><span id="adm-sidebar-logo-fallback">
+        <i data-lucide="shield-check" style="width:22px;height:22px;color:#087F5B;"></i>
+        </span>
+      </div>
+      <div>
+        <div style="font-family:Poppins,sans-serif;font-weight:700;font-size:0.95rem;color:#FFF;">Admin Panel</div>
+        <div style="font-size:0.74rem;color:#D5AC63;"><span id="adm-sidebar-school-name">SMK Rifa Al Ghozali</span></div>
+      </div>
+    </div>
+
+    <nav class="admin-nav">
+      <button type="button" class="admin-nav-btn active" data-adm-tab="ringkasan">
+        <span class="admin-nav-left"><i data-lucide="layout-dashboard" style="width:17px;height:17px;"></i><span>Dashboard</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="ppdb">
+        <span class="admin-nav-left"><i data-lucide="user-check" style="width:17px;height:17px;"></i><span>PPDB Online</span></span>
+        <span id="badge-ppdb-baru" class="nav-pill-count hidden">0</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="profil">
+        <span class="admin-nav-left"><i data-lucide="school" style="width:17px;height:17px;"></i><span>Profil Sekolah</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="program">
+        <span class="admin-nav-left"><i data-lucide="layers" style="width:17px;height:17px;"></i><span>Program Keahlian</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="berita">
+        <span class="admin-nav-left"><i data-lucide="newspaper" style="width:17px;height:17px;"></i><span>Berita</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="galeri">
+        <span class="admin-nav-left"><i data-lucide="images" style="width:17px;height:17px;"></i><span>Galeri Kegiatan</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="fasilitas">
+        <span class="admin-nav-left"><i data-lucide="building-2" style="width:17px;height:17px;"></i><span>Fasilitas</span></span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="pesan">
+        <span class="admin-nav-left"><i data-lucide="mail" style="width:17px;height:17px;"></i><span>Pesan Masuk</span></span>
+        <span id="badge-pesan-baru" class="nav-pill-count hidden">0</span>
+      </button>
+      <button type="button" class="admin-nav-btn" data-adm-tab="pengaturan">
+        <span class="admin-nav-left"><i data-lucide="settings" style="width:17px;height:17px;"></i><span>Pengaturan &amp; Akun</span></span>
+      </button>
+    </nav>
+
+    <div style="padding:14px 12px;border-top:1px solid rgba(255,255,255,0.10);display:flex;flex-direction:column;gap:8px;">
+      <a id="adm-view-site-link" href="/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light" style="width:100%;justify-content:center;">
+        <i data-lucide="external-link" style="width:15px;height:15px;"></i>
+        <span>Lihat Website Publik</span>
+      </a>
+      <button type="button" id="adm-logout-btn" class="btn btn-sm btn-danger" style="width:100%;">
+        <i data-lucide="log-out" style="width:15px;height:15px;"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="admin-main">
+    <header class="admin-topbar no-print">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button type="button" id="adm-mobile-toggle" class="btn btn-outline btn-sm admin-mobile-btn">
+          <i data-lucide="menu" style="width:18px;height:18px;"></i>
+        </button>
+        <div>
+          <h2 id="adm-page-title" style="font-size:1.15rem;margin:0;">Ringkasan Dashboard</h2>
+          <div style="font-size:0.78rem;color:#718096;">Login sebagai <strong id="adm-user-label">Admin</strong></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="adm-refresh-btn" class="btn btn-outline btn-sm" title="Sinkronkan ulang dari Google Sheets">
+          <i data-lucide="refresh-cw" style="width:15px;height:15px;"></i>
+          <span>Refresh Data</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+
+      <!-- TAB 1: RINGKASAN -->
+      <section id="adm-tab-ringkasan" class="adm-pane">
+        <div id="adm-notif-banner" class="hidden" style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:12px;padding:12px 16px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;color:#065F46;font-size:0.9rem;">
+            <i data-lucide="bell-ring" style="width:18px;height:18px;"></i>
+            <span id="adm-notif-text"></span>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-adm-tab-jump="ppdb">Tinjau Pendaftar</button>
+        </div>
+
+        <div class="admin-kpi-grid" id="adm-kpi-grid"></div>
+
+        <div class="grid-2">
+          <div class="admin-card">
+            <h3 style="font-size:1.05rem;margin-bottom:14px;">Sebaran Pendaftar per Program Keahlian</h3>
+            <div id="adm-chart-program" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+          <div class="admin-card">
+            <h3 style="font-size:1.05rem;margin-bottom:14px;">Pendaftar PPDB Terbaru</h3>
+            <div id="adm-recent-ppdb"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MANAJEMEN PPDB -->
+      <section id="adm-tab-ppdb" class="adm-pane hidden">
+        <div class="admin-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;">
+            <h3 style="margin:0;font-size:1.1rem;">Daftar Calon Peserta Didik (PPDB)</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;" class="no-print">
+              <button type="button" id="adm-ppdb-csv-btn" class="btn btn-primary btn-sm">
+                <i data-lucide="download" style="width:15px;height:15px;"></i><span>Download CSV</span>
+              </button>
+              <button type="button" id="adm-ppdb-print-btn" class="btn btn-outline btn-sm">
+                <i data-lucide="printer" style="width:15px;height:15px;"></i><span>Cetak Tabel</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid no-print" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+            <input type="search" id="adm-ppdb-search" class="form-control" placeholder="Cari nama / no reg / NISN...">
+            <select id="adm-ppdb-filter-prog" class="form-control">
+              <option value="SEMUA">Semua Program</option>
+              <option value="FKK">FKK</option>
+              <option value="DKV">DKV</option>
+              <option value="PPLG">PPLG</option>
+              <option value="DPIB">DPIB</option>
+            </select>
+            <select id="adm-ppdb-filter-status" class="form-control">
+              <option value="Semua">Semua Status</option>
+            </select>
+            <input type="date" id="adm-ppdb-date-from" class="form-control" title="Dari tanggal">
+            <input type="date" id="adm-ppdb-date-to" class="form-control" title="Sampai tanggal">
+            <button type="button" id="adm-ppdb-filter-btn" class="btn btn-navy btn-sm">Terapkan Filter</button>
+          </div>
+
+          <div id="adm-ppdb-table-wrap"></div>
+          <div id="adm-ppdb-pagination" style="display:flex;gap:8px;justify-content:center;margin-top:16px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PROFIL SEKOLAH -->
+      <section id="adm-tab-profil" class="adm-pane hidden">
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:14px;">Sambutan Kepala Sekolah</h3>
+          <form id="adm-sambutan-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Nama Kepala Sekolah</label>
+                <input type="text" id="adm-kepsek-nama" class="form-control" placeholder="Nama lengkap & gelar">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Jabatan</label>
+                <input type="text" id="adm-kepsek-jabatan" class="form-control" value="Kepala SMK Rifa Al Ghozali">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Foto Kepala Sekolah (URL atau Upload ke Drive)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="url" id="adm-kepsek-img" class="form-control" style="flex:1;min-width:220px;" placeholder="https://...">
+                  <input type="file" id="adm-kepsek-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                  <button type="button" class="btn btn-outline btn-sm" data-upload-trigger="adm-kepsek-file" data-upload-target="adm-kepsek-img" data-upload-folder="Profil">Upload Foto</button>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Isi Sambutan</label>
+                <textarea id="adm-kepsek-isi" class="form-control" style="min-height:150px;"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:14px;"><button type="submit" class="btn btn-primary btn-sm">Simpan Sambutan</button></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:14px;">Bagian Profil Sekolah (Sejarah, Visi, Misi, Tujuan, Nilai, Struktur)</h3>
+          <form id="adm-profil-sec-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label">Pilih Bagian Profil</label>
+                <select id="adm-profil-sec-select" class="form-control">
+                  <option value="sejarah">Sejarah Sekolah</option>
+                  <option value="identitas">Identitas Sekolah (Catatan)</option>
+                  <option value="visi">Visi Sekolah</option>
+                  <option value="misi">Misi Sekolah</option>
+                  <option value="tujuan">Tujuan Sekolah</option>
+                  <option value="nilai">Nilai-Nilai Sekolah</option>
+                  <option value="struktur">Struktur Organisasi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Judul Bagian</label>
+                <input type="text" id="adm-profil-sec-title" class="form-control">
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Gambar Pendukung (khususnya bagan Struktur Organisasi)</label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <input type="url" id="adm-profil-sec-img" class="form-control" style="flex:1;min-width:220px;" placeholder="Opsional URL gambar">
+                  <input type="file" id="adm-profil-sec-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                  <button type="button" class="btn btn-outline btn-sm" data-upload-trigger="adm-profil-sec-file" data-upload-target="adm-profil-sec-img" data-upload-folder="Profil">Upload Gambar</button>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Konten</label>
+                <textarea id="adm-profil-sec-content" class="form-control" style="min-height:170px;"></textarea>
+              </div>
+            </div>
+            <div style="margin-top:14px;"><button type="submit" class="btn btn-primary btn-sm">Simpan Bagian Profil</button></div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:10px;">6 Keunggulan Sekolah</h3>
+          <form id="adm-keunggulan-form" novalidate>
+            <div id="adm-keunggulan-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+            <div style="margin-top:14px;"><button type="submit" class="btn btn-primary btn-sm">Simpan Keunggulan</button></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROGRAM KEAHLIAN -->
+      <section id="adm-tab-program" class="adm-pane hidden">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:1.1rem;">Manajemen Program Keahlian</h3>
+            <button type="button" id="adm-prog-new-btn" class="btn btn-primary btn-sm">+ Tambah Program</button>
+          </div>
+          <div id="adm-prog-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: BERITA -->
+      <section id="adm-tab-berita" class="adm-pane hidden">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:1.1rem;">Manajemen Berita &amp; Pengumuman</h3>
+            <button type="button" id="adm-berita-new-btn" class="btn btn-primary btn-sm">+ Tulis Berita Baru</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));">
+            <input type="search" id="adm-berita-search" class="form-control" placeholder="Cari judul berita...">
+            <select id="adm-berita-filter-cat" class="form-control"><option value="Semua">Semua Kategori</option></select>
+            <select id="adm-berita-filter-status" class="form-control">
+              <option value="SEMUA">Semua Status</option>
+              <option value="PUBLISHED">PUBLISHED</option>
+              <option value="DRAFT">DRAFT</option>
+            </select>
+            <button type="button" id="adm-berita-filter-btn" class="btn btn-navy btn-sm">Filter</button>
+          </div>
+          <div id="adm-berita-table-wrap"></div>
+          <div id="adm-berita-pagination" style="display:flex;gap:8px;justify-content:center;margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: GALERI -->
+      <section id="adm-tab-galeri" class="adm-pane hidden">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:1.1rem;">Manajemen Galeri Kegiatan</h3>
+            <button type="button" id="adm-galeri-new-btn" class="btn btn-primary btn-sm">+ Upload Foto Galeri</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <input type="search" id="adm-galeri-search" class="form-control" placeholder="Cari judul foto...">
+            <select id="adm-galeri-filter-cat" class="form-control"><option value="Semua">Semua Kategori</option></select>
+            <button type="button" id="adm-galeri-filter-btn" class="btn btn-navy btn-sm">Filter</button>
+          </div>
+          <div id="adm-galeri-grid" class="grid-4"></div>
+          <div id="adm-galeri-pagination" style="display:flex;gap:8px;justify-content:center;margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: FASILITAS -->
+      <section id="adm-tab-fasilitas" class="adm-pane hidden">
+        <div class="admin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+            <h3 style="margin:0;font-size:1.1rem;">Manajemen Fasilitas Sekolah</h3>
+            <button type="button" id="adm-fasilitas-new-btn" class="btn btn-primary btn-sm">+ Tambah Fasilitas</button>
+          </div>
+          <div id="adm-fasilitas-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: PESAN MASUK -->
+      <section id="adm-tab-pesan" class="adm-pane hidden">
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:14px;">Pesan Pengunjung</h3>
+          <div class="form-grid" style="margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));">
+            <input type="search" id="adm-pesan-search" class="form-control" placeholder="Cari pengirim / subjek...">
+            <select id="adm-pesan-filter-status" class="form-control">
+              <option value="SEMUA">Semua Status</option>
+              <option value="BARU">BARU</option>
+              <option value="DIBACA">DIBACA</option>
+            </select>
+            <button type="button" id="adm-pesan-filter-btn" class="btn btn-navy btn-sm">Filter</button>
+          </div>
+          <div id="adm-pesan-table-wrap"></div>
+          <div id="adm-pesan-pagination" style="display:flex;gap:8px;justify-content:center;margin-top:14px;"></div>
+        </div>
+      </section>
+
+      <!-- TAB 9: PENGATURAN & AKUN -->
+      <section id="adm-tab-pengaturan" class="adm-pane hidden">
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:16px;">Pengaturan Identitas, Media, Kontak, Statistik &amp; PPDB</h3>
+          <form id="adm-settings-form" novalidate>
+            <div class="form-grid">
+              <div class="form-group"><label class="form-label">Nama Sekolah</label><input type="text" data-set-key="namaSekolah" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Subtitle Header</label><input type="text" data-set-key="subtitleSekolah" class="form-control"></div>
+              <div class="form-group"><label class="form-label">NPSN</label><input type="text" data-set-key="npsn" class="form-control" placeholder="Kosongkan jika belum diisi"></div>
+              <div class="form-group"><label class="form-label">Akreditasi</label><input type="text" data-set-key="akreditasi" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Status Sekolah</label><input type="text" data-set-key="statusSekolah" class="form-control" placeholder="Swasta / Negeri"></div>
+              <div class="form-group"><label class="form-label">Kabupaten &amp; Provinsi</label><input type="text" data-set-key="kabupaten" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Alamat Lengkap Sekolah</label><textarea data-set-key="alamat" class="form-control"></textarea></div>
+
+              <div class="form-group">
+                <label class="form-label">Logo Sekolah</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="url" id="set-logoUrl" data-set-key="logoUrl" class="form-control">
+                  <input type="file" id="set-logo-file" accept="image/png,image/jpeg,image/webp" class="hidden">
+                  <button type="button" class="btn btn-outline btn-sm" data-upload-trigger="set-logo-file" data-upload-target="set-logoUrl" data-upload-folder="Pengaturan">Upload</button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Favicon (Opsional, format PNG/ICO)</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="url" id="set-faviconUrl" data-set-key="faviconUrl" class="form-control" placeholder="Wajib URL gambar PNG atau ICO">
+                  <input type="file" id="set-fav-file" accept="image/png,image/x-icon" class="hidden">
+                  <button type="button" class="btn btn-outline btn-sm" data-upload-trigger="set-fav-file" data-upload-target="set-faviconUrl" data-upload-folder="Pengaturan">Upload</button>
+                </div>
+              </div>
+              <div class="form-group full">
+                <label class="form-label">Foto Utama Hero Sekolah</label>
+                <div style="display:flex;gap:8px;">
+                  <input type="url" id="set-heroImageUrl" data-set-key="heroImageUrl" class="form-control">
+                  <input type="file" id="set-hero-file" accept="image/jpeg,image/png,image/webp" class="hidden">
+                  <button type="button" class="btn btn-outline btn-sm" data-upload-trigger="set-hero-file" data-upload-target="set-heroImageUrl" data-upload-folder="Pengaturan">Upload Foto Hero</button>
+                </div>
+              </div>
+
+              <div class="form-group"><label class="form-label">Teks Label Hero</label><input type="text" data-set-key="heroLabel" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Headline Hero</label><input type="text" data-set-key="heroHeadline" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Deskripsi Hero</label><textarea data-set-key="heroDeskripsi" class="form-control"></textarea></div>
+
+              <div class="form-group"><label class="form-label">Jumlah Siswa (Statistik)</label><input type="text" data-set-key="statSiswa" class="form-control" placeholder="Kosongkan jika belum tersedia"></div>
+              <div class="form-group"><label class="form-label">Jumlah Guru &amp; Tendik</label><input type="text" data-set-key="statGuru" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Jumlah Alumni</label><input type="text" data-set-key="statAlumni" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Jam Operasional</label><input type="text" data-set-key="jamOperasional" class="form-control"></div>
+
+              <div class="form-group"><label class="form-label">Nomor Telepon</label><input type="text" data-set-key="telepon" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Nomor WhatsApp</label><input type="text" data-set-key="whatsapp" class="form-control" placeholder="628xxxxxxxxxx"></div>
+              <div class="form-group"><label class="form-label">Email Resmi</label><input type="email" data-set-key="email" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Copyright Footer</label><input type="text" data-set-key="copyrightText" class="form-control"></div>
+
+              <div class="form-group"><label class="form-label">Link Instagram</label><input type="url" data-set-key="instagramUrl" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Link Facebook</label><input type="url" data-set-key="facebookUrl" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Link YouTube</label><input type="url" data-set-key="youtubeUrl" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Link TikTok</label><input type="url" data-set-key="tiktokUrl" class="form-control"></div>
+
+              <div class="form-group"><label class="form-label">Google Maps Embed URL</label><input type="url" data-set-key="mapsEmbedUrl" class="form-control" placeholder="https://www.google.com/maps/embed?..."></div>
+              <div class="form-group"><label class="form-label">Google Maps Link Langsung</label><input type="url" data-set-key="mapsLinkUrl" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Deskripsi Singkat Footer</label><textarea data-set-key="deskripsiFooter" class="form-control"></textarea></div>
+
+              <!-- PENGATURAN PPDB -->
+              <div class="form-group full" style="margin-top:8px;padding-top:16px;border-top:2px solid #E2E8F0;"><h4 style="margin:0;">Konfigurasi PPDB Online</h4></div>
+              <div class="form-group">
+                <label class="form-label">Status PPDB Online</label>
+                <select data-set-key="ppdbStatus" class="form-control">
+                  <option value="TUTUP">TUTUP (Nonaktif)</option>
+                  <option value="BUKA">BUKA (Aktif Menerima Pendaftaran)</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label">Tahun Ajaran PPDB</label><input type="text" data-set-key="ppdbTahunAjaran" class="form-control" placeholder="Contoh: 2027/2028"></div>
+              <div class="form-group"><label class="form-label">Tanggal Mulai</label><input type="date" data-set-key="ppdbTanggalMulai" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Tanggal Selesai</label><input type="date" data-set-key="ppdbTanggalSelesai" class="form-control"></div>
+              <div class="form-group"><label class="form-label">Kuota Maksimal (Opsional)</label><input type="number" data-set-key="ppdbKuota" class="form-control" placeholder="Kosongkan jika tanpa batas"></div>
+              <div class="form-group"><label class="form-label">Kontak Panitia PPDB</label><input type="text" data-set-key="ppdbKontakPanitia" class="form-control"></div>
+              <div class="form-group full"><label class="form-label">Keterangan Jadwal Pendaftaran</label><textarea data-set-key="ppdbJadwal" class="form-control"></textarea></div>
+              <div class="form-group full"><label class="form-label">Persyaratan Pendaftaran</label><textarea data-set-key="ppdbPersyaratan" class="form-control"></textarea></div>
+              <div class="form-group full"><label class="form-label">Alur Pendaftaran</label><textarea data-set-key="ppdbAlur" class="form-control"></textarea></div>
+              <div class="form-group full"><label class="form-label">Informasi Tambahan PPDB</label><textarea data-set-key="ppdbInfoTambahan" class="form-control"></textarea></div>
+            </div>
+            <div style="margin-top:20px;">
+              <button type="submit" id="adm-settings-save-btn" class="btn btn-primary">Simpan Seluruh Pengaturan</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="font-size:1.1rem;margin-bottom:14px;">Keamanan &amp; Ganti Password Admin</h3>
+          <form id="adm-password-form" novalidate style="max-width:460px;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="form-group"><label class="form-label">Password Lama</label><input type="password" id="adm-old-pass" class="form-control" required></div>
+              <div class="form-group"><label class="form-label">Password Baru (min. 8 karakter)</label><input type="password" id="adm-new-pass" class="form-control" minlength="8" required></div>
+              <div class="form-group"><label class="form-label">Konfirmasi Password Baru</label><input type="password" id="adm-new-pass2" class="form-control" minlength="8" required></div>
+              <button type="submit" class="btn btn-navy btn-sm" style="align-self:flex-start;">Perbarui Password</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL FORM DINAMIS ADMIN (PROGRAM / BERITA / GALERI / FASILITAS / PPDB DETAIL / PESAN DETAIL) -->
+<div id="adm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-panel wide">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #E2E8F0;">
+      <h3 id="adm-modal-title" style="margin:0;font-size:1.15rem;">Modal</h3>
+      <button type="button" id="adm-modal-close" class="btn btn-outline btn-sm">Tutup</button>
+    </div>
+    <div id="adm-modal-body"></div>
+  </div>
+</div>
+
+
+  </div>
+<!-- Components.html: Toast Notifikasi, Lightbox Galeri, Modal Konfirmasi & Setup Info -->
+<div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+<!-- Lightbox Galeri -->
+<div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Pratinjau Foto">
+  <div class="lightbox-panel">
+    <div class="lightbox-img-wrap">
+      <img id="lightbox-img" src="" alt="Foto Kegiatan">
+    </div>
+    <div class="lightbox-bar">
+      <div>
+        <div id="lightbox-cat" style="font-size:0.75rem;color:#D5AC63;font-weight:600;"></div>
+        <div id="lightbox-title" style="font-size:1rem;font-weight:600;"></div>
+        <div id="lightbox-date" style="font-size:0.8rem;color:#94A3B8;"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="lightbox-prev" class="btn btn-sm btn-outline-light" title="Sebelumnya">
+          <i data-lucide="chevron-left" style="width:18px;height:18px;"></i>
+        </button>
+        <button type="button" id="lightbox-next" class="btn btn-sm btn-outline-light" title="Berikutnya">
+          <i data-lucide="chevron-right" style="width:18px;height:18px;"></i>
+        </button>
+        <button type="button" id="lightbox-close" class="btn btn-sm btn-gold">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Konfirmasi Umum -->
+<div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+  <div class="modal-panel">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+      <div style="width:42px;height:42px;border-radius:12px;background:#FEF2F2;color:#DC2626;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+        <i data-lucide="alert-triangle" style="width:22px;height:22px;"></i>
+      </div>
+      <div>
+        <h3 id="confirm-modal-title" style="margin:0;font-size:1.1rem;">Konfirmasi Tindakan</h3>
+      </div>
+    </div>
+    <p id="confirm-modal-message" style="color:#475569;margin-bottom:22px;"></p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button type="button" id="confirm-modal-cancel" class="btn btn-outline btn-sm">Batal</button>
+      <button type="button" id="confirm-modal-ok" class="btn btn-danger btn-sm">Ya, Lanjutkan</button>
+    </div>
+  </div>
+</div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/js/config.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
