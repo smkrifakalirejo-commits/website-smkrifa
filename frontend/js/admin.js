@@ -30,7 +30,7 @@
   var state = {
     token: token,
     username: username,
-    appUrl: appUrl || '',
+    appUrl: window.location.origin,
     activeTab: 'ringkasan',
     profilData: null,
     programs: [],
